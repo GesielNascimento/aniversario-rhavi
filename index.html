@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Presentes - Liz Sophia 1 Aninho</title>
+    <title>Lista de Presentes - Rhavi Santos</title>
+
     <style>
         * {
             margin: 0;
@@ -13,52 +14,29 @@
 
         body {
             font-family: 'Georgia', serif;
-            background: linear-gradient(135deg, #ffeef8 0%, #fff5e6 50%, #e8f5e9 100%);
+            background: linear-gradient(135deg, #e3f2fd 0%, #e1f5fe 50%, #e8f5e9 100%);
             min-height: 100vh;
             padding: 20px;
-            position: relative;
             overflow-x: hidden;
         }
 
-        /* Decorações flutuantes */
+        /* Decorações */
         .decoration {
             position: fixed;
-            opacity: 0.15;
+            opacity: 0.12;
             pointer-events: none;
             z-index: 0;
-        }
-
-        .butterfly1 {
-            top: 10%;
-            left: 5%;
-            font-size: 40px;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .butterfly2 {
-            top: 60%;
-            right: 10%;
-            font-size: 35px;
-            animation: float 8s ease-in-out infinite 1s;
-        }
-
-        .flower1 {
-            bottom: 10%;
-            left: 10%;
-            font-size: 50px;
-            animation: rotate 20s linear infinite;
-        }
-
-        .flower2 {
-            top: 30%;
-            right: 5%;
             font-size: 45px;
-            animation: rotate 25s linear infinite reverse;
         }
+
+        .note1 { top: 10%; left: 5%; animation: float 6s infinite; }
+        .note2 { top: 60%; right: 8%; animation: float 8s infinite; }
+        .star1 { bottom: 10%; left: 10%; animation: rotate 20s linear infinite; }
+        .star2 { top: 30%; right: 5%; animation: rotate 25s linear infinite reverse; }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(5deg); }
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
         }
 
         @keyframes rotate {
@@ -68,11 +46,11 @@
 
         .container {
             max-width: 500px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.95);
+            margin: auto;
+            background: rgba(255,255,255,0.96);
             border-radius: 30px;
             padding: 30px 25px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
             position: relative;
             z-index: 1;
         }
@@ -81,158 +59,115 @@
             text-align: center;
             margin-bottom: 30px;
             padding-bottom: 20px;
-            border-bottom: 2px dashed #ffb6d9;
+            border-bottom: 2px dashed #90caf9;
+        }
+
+        .gift-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
 
         .header h1 {
-            color: #ec1790;
-            font-size: 32px;
-            margin-bottom: 8px;
-            text-shadow: 2px 2px 4px rgba(212, 88, 159, 0.2);
+            color: #1565c0;
+            font-size: 30px;
         }
 
-        .header .name {
-            color: #85058b;
+        .name {
+            color: #0d47a1;
             font-size: 28px;
             font-weight: bold;
             margin: 10px 0;
         }
 
-        .header .subtitle {
-            color: #286b28;
-            font-size: 16px;
+        .subtitle {
+            color: #1976d2;
             font-style: italic;
-            margin-top: 8px;
-        }
-
-        .gift-icon {
-            font-size: 50px;
-            margin: 15px 0;
-            animation: bounce 2s ease-in-out infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
         }
 
         .intro {
             text-align: center;
-            color: #1b1b1b;
-            margin-bottom: 25px;
+            margin: 25px 0;
             font-size: 15px;
             line-height: 1.6;
-            padding: 0 10px;
         }
 
         .gift-section {
-            background: linear-gradient(135deg, #fff9fc 0%, #fffef5 100%);
+            background: linear-gradient(135deg, #f5faff, #ffffff);
             border-radius: 20px;
             padding: 25px;
             margin-bottom: 20px;
-            border: 2px solid #ffddee;
-            box-shadow: 0 5px 15px rgba(212, 88, 159, 0.1);
+            border: 2px solid #bbdefb;
         }
 
         .gift-section h2 {
-            color: #d12486;
+            color: #1565c0;
             font-size: 22px;
             margin-bottom: 15px;
             display: flex;
             align-items: center;
             gap: 10px;
-        }
-
-        .gift-section h2::before {
-            content: '🌸';
-            font-size: 24px;
         }
 
         .gift-item {
-            background: white;
+            background: #ffffff;
             padding: 15px;
             border-radius: 12px;
             margin-bottom: 12px;
-            border-left: 4px solid #d4589f;
-            box-shadow: 0 2px 8px rgba(19, 18, 18, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .gift-item:hover {
-            transform: translateX(5px);
-            box-shadow: 0 4px 12px rgba(212, 88, 159, 0.2);
+            border-left: 4px solid #1976d2;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
 
         .gift-item h3 {
-            color: #8a0491;
+            color: #0d47a1;
             font-size: 18px;
-            margin-bottom: 5px;
-        }
-
-        .gift-item p {
-            color: #131212;
-            font-size: 14px;
         }
 
         .pix-section {
-            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            background: linear-gradient(135deg, #e3f2fd, #e8f5e9);
             border-radius: 20px;
             padding: 25px;
             text-align: center;
-            border: 2px solid #a5d6a7;
-            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.1);
+            border: 2px solid #90caf9;
         }
 
         .pix-section h2 {
-            color: #4caf50;
+            color: #2e7d32;
             font-size: 22px;
             margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
         }
 
         .pix-key {
             background: white;
-            padding: 15px 20px;
+            padding: 15px;
             border-radius: 12px;
             margin: 15px 0;
             border: 2px dashed #4caf50;
             font-size: 20px;
             font-weight: bold;
             color: #2e7d32;
-            letter-spacing: 1px;
         }
 
         .copy-btn {
-            background: linear-gradient(135deg, #66bb6a 0%, #4caf50 100%);
+            background: linear-gradient(135deg, #42a5f5, #1e88e5);
             color: white;
             border: none;
             padding: 12px 30px;
             border-radius: 25px;
             font-size: 16px;
-            font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
-            transition: all 0.3s ease;
-        }
-
-        .copy-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
-        }
-
-        .copy-btn:active {
-            transform: translateY(0);
         }
 
         .copied-msg {
-            color: #4caf50;
-            font-size: 14px;
             margin-top: 10px;
+            color: #2e7d32;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity .3s;
         }
 
         .copied-msg.show {
@@ -240,123 +175,87 @@
         }
 
         .footer {
-            text-align: center;
             margin-top: 30px;
+            text-align: center;
+            border-top: 2px dashed #90caf9;
             padding-top: 20px;
-            border-top: 2px dashed #ffb6d9;
-            color: #999;
-            font-size: 14px;
-        }
-
-        .footer .hearts {
-            font-size: 20px;
-            margin: 10px 0;
-        }
-
-        .footer p {
-            color: #d4589f;
+            color: #1976d2;
             font-style: italic;
-            margin-top: 10px;
         }
     </style>
 </head>
+
 <body>
-    <div class="decoration butterfly1">🦋</div>
-    <div class="decoration butterfly2">🦋</div>
-    <div class="decoration flower1">🌸</div>
-    <div class="decoration flower2">🌼</div>
+
+    <div class="decoration note1">🎵</div>
+    <div class="decoration note2">🎶</div>
+    <div class="decoration star1">⭐</div>
+    <div class="decoration star2">✨</div>
 
     <div class="container">
         <div class="header">
             <div class="gift-icon">🎁</div>
             <h1>Lista de Presentes</h1>
-            <div class="name">LIZ SOPHIA</div>
-            <div class="subtitle">1º Aninho - Jardim Encantado</div>
-            <div style="margin-top: 10px; font-size: 14px; color: #000000;">22/12 | 20H </br> Local: Anexo Assembleia de Deus</div>
+            <div class="name">RHAVI SANTOS</div>
+            <div class="subtitle">1º Aninho – Tema: 3 Palavrinhas</div>
+            <div style="margin-top:10px;font-size:14px;">
+                29/01 | 19h30 <br>
+                Local: Anexo Assembleia de Deus
+            </div>
         </div>
 
         <div class="intro">
-            Sua presença é o nosso maior presente! Mas se desejar presentear nossa pequena, aqui estão algumas sugestões que serão muito especiais para ela. 💝
+            Sua presença é o nosso maior presente!  
+            Mas se desejar presentear o Rhavi, deixamos algumas sugestões com muito carinho 💙
         </div>
 
         <div class="gift-section">
-            <h2>Roupinhas (Tamanho: 2 Anos)</h2>
+            <h2>👕 Roupinhas (Tamanho 2)</h2>
             <div class="gift-item">
-                <h3>👗 Roupas em Geral</h3>
-                <p>Vestidos, conjuntos, macacões e muito mais!</p>
+                <h3>👕 Roupas em geral</h3>
+                <p>Conjuntos, camisetas, bermudas e pijamas.</p>
             </div>
         </div>
 
         <div class="gift-section">
-            <h2>Calçados</h2>
+            <h2>👟 Calçados</h2>
             <div class="gift-item">
-                <h3>👟 Tamanho 22/23</h3>
-                <p>Sapatinhos, sandálias e tênis!</p>
+                <h3>👟 Tamanho 22</h3>
+                <p>Tênis, sandálias e sapatinhos.</p>
             </div>
         </div>
 
         <div class="gift-section">
-            <h2>Brinquedos</h2>
+            <h2>🧸 Brinquedos</h2>
             <div class="gift-item">
-                <h3>🧸 Brinquedos Diversos</h3>
-                <p>Educativos, pelúcias, jogos e diversão!</p>
+                <h3>🧸 Brinquedos educativos</h3>
+                <p>Brinquedos infantis, musicais e educativos.</p>
             </div>
         </div>
 
         <div class="pix-section">
             <h2>💚 Pix</h2>
-            <p style="color: #666; margin-bottom: 15px;">Prefere contribuir com pix? Ficaremos muito gratos!</p>
-            <div class="pix-key">96 99207-8175</div>
-            <button class="copy-btn" onclick="copyPix()">📋 Copiar Chave Pix</button>
-            <div class="copied-msg" id="copiedMsg">✓ Chave copiada com sucesso!</div>
+            <p>Se preferir contribuir via Pix:</p>
+            <div class="pix-key">91 9346-9811</div>
+            <button class="copy-btn" onclick="copyPix()">📋 Copiar chave Pix</button>
+            <div id="copiedMsg" class="copied-msg">✓ Chave copiada com sucesso!</div>
         </div>
 
         <div class="footer">
-            <div class="hearts">💕 🌸 🦋 🌼 💕</div>
-            <p>Com amor, família da Liz Sophia</p>
+            Com carinho, família do Rhavi 💙
         </div>
     </div>
 
     <script>
         function copyPix() {
-            const pixKey = '96992078175';
-            
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(pixKey).then(() => {
-                    showCopiedMessage();
-                }).catch(() => {
-                    fallbackCopy(pixKey);
-                });
-            } else {
-                fallbackCopy(pixKey);
-            }
-        }
-
-        function fallbackCopy(text) {
-            const textArea = document.createElement('textarea');
-            textArea.value = text;
-            textArea.style.position = 'fixed';
-            textArea.style.left = '-999999px';
-            document.body.appendChild(textArea);
-            textArea.select();
-            
-            try {
-                document.execCommand('copy');
-                showCopiedMessage();
-            } catch (err) {
-                alert('Chave Pix: ' + text);
-            }
-            
-            document.body.removeChild(textArea);
-        }
-
-        function showCopiedMessage() {
-            const msg = document.getElementById('copiedMsg');
-            msg.classList.add('show');
-            setTimeout(() => {
-                msg.classList.remove('show');
-            }, 3000);
+            const pix = '9193469811';
+            navigator.clipboard.writeText(pix).then(() => {
+                const msg = document.getElementById('copiedMsg');
+                msg.classList.add('show');
+                setTimeout(() => msg.classList.remove('show'), 3000);
+            });
         }
     </script>
+
 </body>
 </html>
